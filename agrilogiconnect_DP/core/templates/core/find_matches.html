@@ -1,0 +1,76 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-4">
+  {% if role == 'farmer' %}
+    <h2 class="text-success fw-bold mb-3">🔍 Transporter Matches for Your Produce</h2>
+    {% if produce %}
+      <div class="alert alert-success">
+        Matching for: <strong>{{ produce.name }}</strong> ({{ produce.pickup_location }} → {{ produce.destination }})
+      </div>
+    {% endif %}
+    {% if matches %}
+      <table class="table table-hover table-bordered align-middle shadow-sm">
+        <thead class="table-success">
+          <tr>
+            <th>Transporter</th>
+            <th>Vehicle Type</th>
+            <th>Capacity (kg)</th>
+            <th>Route</th>
+            <th>Available</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in matches %}
+            <tr>
+              <td>{{ m.transporter.username }}</td>
+              <td>{{ m.vehicle_type }}</td>
+              <td>{{ m.capacity }}</td>
+              <td>{{ m.route }}</td>
+              <td>{{ m.available_from }} → {{ m.available_to }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="alert alert-warning text-center">No transporters available for your route currently.</div>
+    {% endif %}
+  {% endif %}
+
+  {% if role == 'transporter' %}
+    <h2 class="text-success fw-bold mb-3">🚜 Farmer Produce Matches for Your Route</h2>
+    {% if vehicle %}
+      <div class="alert alert-success">
+        Matching for: <strong>{{ vehicle.vehicle_type }}</strong> (Route: {{ vehicle.route }})
+      </div>
+    {% endif %}
+    {% if matches %}
+      <table class="table table-hover table-bordered align-middle shadow-sm">
+        <thead class="table-success">
+          <tr>
+            <th>Farmer</th>
+            <th>Produce</th>
+            <th>Quantity (kg)</th>
+            <th>Pickup</th>
+            <th>Destination</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in matches %}
+            <tr>
+              <td>{{ m.farmer.username }}</td>
+              <td>{{ m.name }}</td>
+              <td>{{ m.quantity }}</td>
+              <td>{{ m.pickup_location }}</td>
+              <td>{{ m.destination }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="alert alert-warning text-center">No produce available matching your route currently.</div>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

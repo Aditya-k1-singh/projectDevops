@@ -1,0 +1,50 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5 d-flex justify-content-center align-items-center" style="min-height: 75vh;">
+  <div class="card shadow-lg p-4" style="width: 450px; border-radius: 15px;">
+    <div class="text-center mb-4">
+      <h3 class="fw-bold text-success">🌾 AgriLogiConnect Registration</h3>
+      <p class="text-muted">Join as a Farmer or Transporter</p>
+    </div>
+
+    <form method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+
+      <div class="mb-3">
+        <label for="id_username" class="form-label">Username</label>
+        {{ form.username }}
+      </div>
+
+      <div class="mb-3">
+        <label for="id_email" class="form-label">Email</label>
+        {{ form.email }}
+      </div>
+
+      <div class="mb-3">
+        <label for="id_role" class="form-label">Select Role</label>
+        {{ form.role }}
+      </div>
+
+      <div class="mb-3">
+        <label for="id_password1" class="form-label">Password</label>
+        {{ form.password1 }}
+      </div>
+
+      <div class="mb-3">
+        <label for="id_password2" class="form-label">Confirm Password</label>
+        {{ form.password2 }}
+      </div>
+
+      <button type="submit" class="btn btn-success w-100">Register</button>
+    </form>
+
+    <div class="text-center mt-3">
+      <small>Already have an account?</small><br>
+      <a href="/accounts/login/" class="text-success fw-bold">Login</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

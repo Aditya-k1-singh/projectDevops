@@ -1,0 +1,36 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="container">
+  <h2 class="text-success fw-bold mb-4">🚚 Transporter Dashboard</h2>
+  <div class="card shadow p-4 mb-4">
+    <h5 class="fw-bold">Add New Vehicle</h5>
+    <form method="POST" class="mt-3">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-success mt-2">Add Vehicle</button>
+    </form>
+  </div>
+
+  <div class="card shadow p-4">
+    <h5 class="fw-bold">Your Vehicle Listings</h5>
+    <table class="table mt-3">
+      <thead>
+        <tr><th>Type</th><th>Capacity</th><th>Route</th><th>From</th><th>To</th></tr>
+      </thead>
+      <tbody>
+        {% for v in vehicles %}
+        <tr>
+          <td>{{ v.vehicle_type }}</td>
+          <td>{{ v.capacity }} kg</td>
+          <td>{{ v.route }}</td>
+          <td>{{ v.available_from }}</td>
+          <td>{{ v.available_to }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="text-muted text-center">No vehicles added yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

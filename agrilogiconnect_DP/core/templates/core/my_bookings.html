@@ -1,0 +1,49 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="container py-4">
+  <h2 class="fw-bold text-success mb-4">📦 My Bookings</h2>
+  {% if bookings %}
+    <table class="table table-hover shadow-sm">
+      <thead class="table-success">
+        <tr>
+          <th>Farmer</th>
+          <th>Transporter</th>
+          <th>Produce</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in bookings %}
+          <tr>
+            <td>{{ b.farmer.username }}</td>
+            <td>{{ b.transporter.username }}</td>
+            <td>{{ b.produce.name }}</td>
+            <td>
+              {% if b.status == 'Pending' %}
+                <span class="badge bg-warning text-dark">{{ b.status }}</span>
+              {% elif b.status == 'Accepted' %}
+                <span class="badge bg-success">{{ b.status }}</span>
+              {% elif b.status == 'Rejected' %}
+                <span class="badge bg-danger">{{ b.status }}</span>
+              {% else %}
+                <span class="badge bg-secondary">{{ b.status }}</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if user.role == 'transporter' and b.status == 'Pending' %}
+                <a href="{% url 'update_booking_status' b.id 'Accepted' %}" class="btn btn-sm btn-success">Accept</a>
+                <a href="{% url 'update_booking_status' b.id 'Rejected' %}" class="btn btn-sm btn-danger">Reject</a>
+              {% elif user.role == 'transporter' and b.status == 'Accepted' %}
+                <a href="{% url 'update_booking_status' b.id 'Completed' %}" class="btn btn-sm btn-secondary">Complete</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="alert alert-warning text-center">No bookings yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

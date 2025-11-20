@@ -1,0 +1,36 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="container">
+  <h2 class="text-success fw-bold mb-4">👨‍🌾 Farmer Dashboard</h2>
+  <div class="card shadow p-4 mb-4">
+    <h5 class="fw-bold">Add New Produce</h5>
+    <form method="POST" class="mt-3">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-success mt-2">Add Produce</button>
+    </form>
+  </div>
+
+  <div class="card shadow p-4">
+    <h5 class="fw-bold">Your Produce Listings</h5>
+    <table class="table mt-3">
+      <thead>
+        <tr><th>Name</th><th>Quantity</th><th>Pickup</th><th>Destination</th><th>Date</th></tr>
+      </thead>
+      <tbody>
+        {% for p in produces %}
+        <tr>
+          <td>{{ p.name }}</td>
+          <td>{{ p.quantity }} kg</td>
+          <td>{{ p.pickup_location }}</td>
+          <td>{{ p.destination }}</td>
+          <td>{{ p.date_posted|date:"M d, Y" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="text-muted text-center">No produce added yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
